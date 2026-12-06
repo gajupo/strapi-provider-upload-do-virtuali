@@ -115,7 +115,8 @@ module.exports = [
 ```
 ## **Changes**
   - If the directory property value is undefined files will be uploaded to the root of the space.
-  - If the acl property is undefines files will be set a public 'public-read'.
+  - If the acl property is undefines files will be set a public 'public-read'. Files that match a folder in the folders array still get that folder's acl.
+  - The folders property is optional, without it every file gets the default acl.
   - This plugin will check if the name has this format mainfolder_subfolder_fileName.ext the file will be uploaded to mainfolder/subfolder/fileName.ext under the space root. The main folder is validated agains folders array to obtain the acl of the file.
   - This plugin is comppatible with strapi v4.x.
   - Was added method to download the file from DO and return it as ReadStream
